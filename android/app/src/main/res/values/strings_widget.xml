@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="w_resumen_label">Resumen del mes</string>
+    <string name="w_resumen_desc">Gastos, ingresos, ahorro y presupuesto del mes</string>
+    <string name="w_proximos_label">Próximos pagos</string>
+    <string name="w_proximos_desc">Tus próximos pagos de los siguientes 30 días</string>
+</resources>

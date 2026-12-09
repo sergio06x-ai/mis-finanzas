@@ -1,0 +1,9 @@
+{
+  "appId": "co.misfinanzas.app",
+  "appName": "Mis Finanzas",
+  "webDir": "www",
+  "android": { "backgroundColor": "#eef1ef" },
+  "plugins": {
+    "LocalNotifications": { "smallIcon": "ic_stat_notify", "iconColor": "#1d5c86" }
+  }
+}
