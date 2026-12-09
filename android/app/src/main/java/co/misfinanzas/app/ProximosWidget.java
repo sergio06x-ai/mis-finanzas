@@ -42,6 +42,15 @@ public class ProximosWidget extends AppWidgetProvider {
                     rv.setViewVisibility(ROWS[i], View.GONE);
                 }
             }
+            WidgetTheme.apply(rv, d, R.id.p_root, SaldosWidget.concat(TITLES, AMOUNTS), new int[]{R.id.p_title, R.id.p_empty});
+            for (int i = 0; i < n; i++) {
+                JSONObject it = list.optJSONObject(i);
+                if (it == null) continue;
+                String c = it.optString("c", "info");
+                if ("crit".equals(c)) rv.setTextColor(DATES[i], ctx.getResources().getColor(R.color.w_crit, null));
+                else if ("warn".equals(c)) rv.setTextColor(DATES[i], ctx.getResources().getColor(R.color.w_warn, null));
+                else if (!"auto".equals(d.optString("tema", "auto"))) rv.setTextColor(DATES[i], "oscuro".equals(d.optString("tema")) ? 0xFF9AA6A1 : 0xFF6F7C76);
+            }
             rv.setViewVisibility(R.id.p_empty, n == 0 ? View.VISIBLE : View.GONE);
             rv.setTextViewText(R.id.p_empty, d == null ? "Abre la app para cargar tus datos" : "No tienes pagos en los próximos 30 días");
             rv.setOnClickPendingIntent(R.id.p_root, WidgetData.openApp(ctx, "misfinanzas://proximos", 20));

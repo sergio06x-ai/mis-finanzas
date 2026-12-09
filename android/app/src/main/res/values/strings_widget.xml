@@ -4,4 +4,12 @@
     <string name="w_resumen_desc">Gastos, ingresos, ahorro y presupuesto del mes</string>
     <string name="w_proximos_label">Próximos pagos</string>
     <string name="w_proximos_desc">Tus próximos pagos de los siguientes 30 días</string>
+    <string name="w_saldos_label">Saldos</string>
+    <string name="w_saldos_desc">Tus cuentas y tarjetas con su saldo</string>
+    <string name="w_presupuesto_label">Presupuesto</string>
+    <string name="w_presupuesto_desc">Las categorías más cerca de su límite este mes</string>
+    <string name="w_metas_label">Metas de ahorro</string>
+    <string name="w_metas_desc">El avance de tus metas de ahorro</string>
+    <string name="w_acciones_label">Acciones rápidas</string>
+    <string name="w_acciones_desc">Registra un gasto, ingreso o transferencia con un toque</string>
 </resources>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/m_root" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/widget_bg" android:orientation="vertical" android:padding="14dp">
+<TextView android:id="@+id/m_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:text="Metas de ahorro" android:textColor="@color/w_muted" android:textSize="12sp" />
+<TextView android:id="@+id/m_empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:text="Abre la app para cargar tus datos" android:textColor="@color/w_muted" android:textSize="13sp" android:layout_marginTop="8dp" android:visibility="gone"/>
+<LinearLayout android:id="@+id/m_row1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="7dp" android:orientation="vertical">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+    <TextView android:id="@+id/m_n1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:textColor="@color/w_ink" android:textSize="13sp" android:textStyle="bold" />
+    <TextView android:id="@+id/m_p1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="@color/w_ink" android:textSize="12sp" android:textStyle="bold" android:layout_marginLeft="6dp"/>
+  </LinearLayout>
+  <ProgressBar android:id="@+id/m_bgood1" style="@android:style/Widget.ProgressBar.Horizontal" android:layout_width="match_parent" android:layout_height="6dp" android:layout_marginTop="3dp" android:max="100" android:progress="0" android:visibility="gone" android:progressDrawable="@drawable/widget_progress_good" />
+<ProgressBar android:id="@+id/m_bwarn1" style="@android:style/Widget.ProgressBar.Horizontal" android:layout_width="match_parent" android:layout_height="6dp" android:layout_marginTop="3dp" android:max="100" android:progress="0" android:visibility="gone" android:progressDrawable="@drawable/widget_progress_warn" />
+<ProgressBar android:id="@+id/m_bcrit1" style="@android:style/Widget.ProgressBar.Horizontal" android:layout_width="match_parent" android:layout_height="6dp" android:layout_marginTop="3dp" android:max="100" android:progress="0" android:visibility="gone" android:progressDrawable="@drawable/widget_progress_crit" />
+<ProgressBar android:id="@+id/m_bacc1" style="@android:style/Widget.ProgressBar.Horizontal" android:layout_width="match_parent" android:layout_height="6dp" android:layout_marginTop="3dp" android:max="100" android:progress="0" android:visibility="gone" android:progressDrawable="@drawable/widget_progress_acc" />
+
+  <TextView android:id="@+id/m_t1" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="@color/w_muted" android:textSize="11sp" android:layout_marginTop="2dp"/>
+</LinearLayout>
+<LinearLayout android:id="@+id/m_row2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="7dp" android:orientation="vertical">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+    <TextView android:id="@+id/m_n2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:textColor="@color/w_ink" android:textSize="13sp" android:textStyle="bold" />
+    <TextView android:id="@+id/m_p2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="@color/w_ink" android:textSize="12sp" android:textStyle="bold" android:layout_marginLeft="6dp"/>
+  </LinearLayout>
+  <ProgressBar android:id="@+id/m_bgood2" style="@android:style/Widget.ProgressBar.Horizontal" android:layout_width="match_parent" android:layout_height="6dp" android:layout_marginTop="3dp" android:max="100" android:progress="0" android:visibility="gone" android:progressDrawable="@drawable/widget_progress_good" />
+<ProgressBar android:id="@+id/m_bwarn2" style="@android:style/Widget.ProgressBar.Horizontal" android:layout_width="match_parent" android:layout_height="6dp" android:layout_marginTop="3dp" android:max="100" android:progress="0" android:visibility="gone" android:progressDrawable="@drawable/widget_progress_warn" />
+<ProgressBar android:id="@+id/m_bcrit2" style="@android:style/Widget.ProgressBar.Horizontal" android:layout_width="match_parent" android:layout_height="6dp" android:layout_marginTop="3dp" android:max="100" android:progress="0" android:visibility="gone" android:progressDrawable="@drawable/widget_progress_crit" />
+<ProgressBar android:id="@+id/m_bacc2" style="@android:style/Widget.ProgressBar.Horizontal" android:layout_width="match_parent" android:layout_height="6dp" android:layout_marginTop="3dp" android:max="100" android:progress="0" android:visibility="gone" android:progressDrawable="@drawable/widget_progress_acc" />
+
+  <TextView android:id="@+id/m_t2" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="@color/w_muted" android:textSize="11sp" android:layout_marginTop="2dp"/>
+</LinearLayout>
+<LinearLayout android:id="@+id/m_row3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="7dp" android:orientation="vertical">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+    <TextView android:id="@+id/m_n3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:textColor="@color/w_ink" android:textSize="13sp" android:textStyle="bold" />
+    <TextView android:id="@+id/m_p3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="@color/w_ink" android:textSize="12sp" android:textStyle="bold" android:layout_marginLeft="6dp"/>
+  </LinearLayout>
+  <ProgressBar android:id="@+id/m_bgood3" style="@android:style/Widget.ProgressBar.Horizontal" android:layout_width="match_parent" android:layout_height="6dp" android:layout_marginTop="3dp" android:max="100" android:progress="0" android:visibility="gone" android:progressDrawable="@drawable/widget_progress_good" />
+<ProgressBar android:id="@+id/m_bwarn3" style="@android:style/Widget.ProgressBar.Horizontal" android:layout_width="match_parent" android:layout_height="6dp" android:layout_marginTop="3dp" android:max="100" android:progress="0" android:visibility="gone" android:progressDrawable="@drawable/widget_progress_warn" />
+<ProgressBar android:id="@+id/m_bcrit3" style="@android:style/Widget.ProgressBar.Horizontal" android:layout_width="match_parent" android:layout_height="6dp" android:layout_marginTop="3dp" android:max="100" android:progress="0" android:visibility="gone" android:progressDrawable="@drawable/widget_progress_crit" />
+<ProgressBar android:id="@+id/m_bacc3" style="@android:style/Widget.ProgressBar.Horizontal" android:layout_width="match_parent" android:layout_height="6dp" android:layout_marginTop="3dp" android:max="100" android:progress="0" android:visibility="gone" android:progressDrawable="@drawable/widget_progress_acc" />
+
+  <TextView android:id="@+id/m_t3" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="@color/w_muted" android:textSize="11sp" android:layout_marginTop="2dp"/>
+</LinearLayout>
+
+</LinearLayout>

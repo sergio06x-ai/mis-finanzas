@@ -44,6 +44,7 @@ public class ResumenWidget extends AppWidgetProvider {
                 }
                 rv.setTextViewText(R.id.w_upd, "Act. " + d.optString("actualizado", ""));
             }
+            WidgetTheme.apply(rv, d, R.id.w_root, new int[]{R.id.w_gastos, R.id.w_disp}, new int[]{R.id.w_mes, R.id.w_ingresos, R.id.w_bud, R.id.w_upd});
             rv.setOnClickPendingIntent(R.id.w_root, WidgetData.openApp(ctx, null, 10));
             rv.setOnClickPendingIntent(R.id.w_add, WidgetData.openApp(ctx, "misfinanzas://nuevo", 11));
             manager.updateAppWidget(id, rv);

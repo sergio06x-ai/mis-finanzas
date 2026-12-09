@@ -55,6 +55,54 @@
                 android:resource="@xml/widget_proximos_info" />
         </receiver>
 
+        <receiver
+            android:name=".SaldosWidget"
+            android:exported="false"
+            android:label="@string/w_saldos_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_saldos_info" />
+        </receiver>
+
+        <receiver
+            android:name=".PresupuestoWidget"
+            android:exported="false"
+            android:label="@string/w_presupuesto_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_presupuesto_info" />
+        </receiver>
+
+        <receiver
+            android:name=".MetasWidget"
+            android:exported="false"
+            android:label="@string/w_metas_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_metas_info" />
+        </receiver>
+
+        <receiver
+            android:name=".AccionesWidget"
+            android:exported="false"
+            android:label="@string/w_acciones_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_acciones_info" />
+        </receiver>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

@@ -31,6 +31,14 @@ public final class WidgetData {
         if (a.length > 0) ResumenWidget.render(ctx, m, a);
         int[] b = m.getAppWidgetIds(new ComponentName(ctx, ProximosWidget.class));
         if (b.length > 0) ProximosWidget.render(ctx, m, b);
+        int[] c = m.getAppWidgetIds(new ComponentName(ctx, SaldosWidget.class));
+        if (c.length > 0) SaldosWidget.render(ctx, m, c);
+        int[] e = m.getAppWidgetIds(new ComponentName(ctx, PresupuestoWidget.class));
+        if (e.length > 0) PresupuestoWidget.render(ctx, m, e);
+        int[] f = m.getAppWidgetIds(new ComponentName(ctx, MetasWidget.class));
+        if (f.length > 0) MetasWidget.render(ctx, m, f);
+        int[] g = m.getAppWidgetIds(new ComponentName(ctx, AccionesWidget.class));
+        if (g.length > 0) AccionesWidget.render(ctx, m, g);
     }
 
     /** Abre la app; si uri no es null, la abre en esa acción (por ejemplo misfinanzas://nuevo). */

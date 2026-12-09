@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1d5c86">
+<meta name="theme-color" content="#0F766E">
 <title>Mis Finanzas</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2224%22%20fill%3D%22%230F766E%22/%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2230%22%20r%3D%2212%22%20fill%3D%22%23F5B700%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2234%22%20width%3D%2264%22%20height%3D%2244%22%20rx%3D%2212%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2248%22%20width%3D%2230%22%20height%3D%2216%22%20rx%3D%228%22%20fill%3D%22%23CCFBF1%22/%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%2256%22%20r%3D%223.5%22%20fill%3D%22%230F766E%22/%3E%3C/svg%3E">
 <script src="firebase-config.js"></script>
 <script src="firebase.bundle.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,7 +63,8 @@ h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; letter-
 .app { display: grid; grid-template-columns: 232px 1fr; min-height: 100%; }
 .side { background: var(--surface); border-right: 1px solid var(--line); padding: 22px 14px; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 22px; }
 .brand { display: flex; align-items: center; gap: 10px; padding: 0 8px; }
-.brand-mark { width: 32px; height: 32px; border-radius: 9px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: 15px; }
+.brand-mark { width: 32px; height: 32px; flex: none; display: grid; place-items: center; }
+.brand-mark svg { display: block; width: 32px; height: 32px; }
 .brand b { font-family: var(--display); font-size: 16px; }
 .nav { display: flex; flex-direction: column; gap: 2px; }
 .nav a { display: flex; align-items: center; gap: 11px; padding: 10px 12px; border-radius: 9px; color: var(--ink-2); text-decoration: none; font-weight: 600; }
@@ -315,7 +317,7 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 <body>
 <div class="app">
   <aside class="side">
-    <div class="brand"><div class="brand-mark">$</div><b>Mis Finanzas</b></div>
+    <div class="brand"><div class="brand-mark"><svg viewBox="0 0 100 100" width="32" height="32" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#0F766E"/><circle cx="62" cy="30" r="12" fill="#F5B700"/><rect x="18" y="34" width="64" height="44" rx="12" fill="#FFFFFF"/><rect x="56" y="48" width="30" height="16" rx="8" fill="#CCFBF1"/><circle cx="64" cy="56" r="3.5" fill="#0F766E"/></svg></div><b>Mis Finanzas</b></div>
     <nav class="nav" id="nav"></nav>
     <div class="side-foot" id="sync">Conectando…</div>
   </aside>
@@ -329,6 +331,20 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 
 <script>
 "use strict";
+/* ---------- tema ---------- */
+let hostTheme = document.documentElement.getAttribute("data-theme");
+const getTema = () => { try { return localStorage.getItem("mf_tema") || "auto"; } catch (e) { return "auto"; } };
+function applyTema() {
+  const t = getTema(), el = document.documentElement, want = t === "claro" ? "light" : t === "oscuro" ? "dark" : hostTheme;
+  if (want) el.setAttribute("data-theme", want); else el.removeAttribute("data-theme");
+}
+new MutationObserver(() => {
+  const t = getTema(), cur = document.documentElement.getAttribute("data-theme");
+  if (t === "auto") { hostTheme = cur; return; }
+  const w = t === "claro" ? "light" : "dark"; if (cur !== w) document.documentElement.setAttribute("data-theme", w);
+}).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+applyTema();
+function setTema(t) { try { localStorage.setItem("mf_tema", t); } catch (e) {} applyTema(); render(); }
 /* ---------- utilidades ---------- */
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -1139,6 +1155,8 @@ function vAjustes() {
     <div class="card"><div class="card-h"><h2>Tu cuenta</h2></div><p class="note">Sesión iniciada como <b>${esc(AUTH_EMAIL || "")}</b>. Tus datos se sincronizan entre el celular y el computador.</p>
       ${NATIVE ? `<label class="check"><input type="checkbox" id="remOn" ${remindersOn() ? "checked" : ""}> Recordatorios de pagos en este celular (un día antes y el mismo día, 8:00 a. m.)</label>` : ""}
       <button class="btn sm" data-act="logout" style="align-self:flex-start">Cerrar sesión</button></div>
+    <div class="card"><div class="card-h"><h2>Apariencia</h2></div><p class="note">Elige si la app sigue el tema de tu ${typeof NATIVE !== "undefined" && NATIVE ? "celular" : "dispositivo"} o se queda siempre clara u oscura. Se guarda en este dispositivo.</p>
+      <div class="seg">${[["auto", "Automático"], ["claro", "Claro"], ["oscuro", "Oscuro"]].map(([k, l]) => `<button data-act="setTema" data-v="${k}" aria-pressed="${getTema() === k}">${l}</button>`).join("")}</div></div>
     <div class="card"><div class="card-h"><h2>Respaldo de datos</h2></div><p class="note">Copia tus datos como texto para guardarlos donde quieras, o pega un respaldo para restaurarlo.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="export">Copiar respaldo</button><button class="btn sm" data-act="exportCsv">Copiar movimientos (CSV)</button><button class="btn sm" data-act="restore">Restaurar respaldo</button></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px">${hasExamples() ? `<button class="btn sm" data-act="clearEx">Borrar datos de ejemplo</button>` : `<button class="btn sm" data-act="loadEx">Cargar datos de ejemplo</button>`}<button class="btn sm danger" data-act="wipe">Borrar todo</button></div></div>
@@ -1876,6 +1894,7 @@ document.addEventListener("click", async e => {
     case "chatStop": if (CHAT.ctl) CHAT.ctl.abort(); break;
     case "chatNew": CHAT.turns = []; CHAT.draft = ""; render(); break;
     case "toggleEs": { const cur = st().esenciales || DEFAULT_SETTINGS.esenciales; await patchSettings({ esenciales: cur.includes(k) ? cur.filter(c => c !== k) : [...cur, k] }); break; }
+    case "setTema": setTema(b.dataset.v); if (typeof lastWidget !== "undefined") { lastWidget = ""; afterData(); } break;
     case "newBien": bienForm(); break;
     case "editBien": bienForm(S.bienes[id]); break;
     case "valBien": bienValForm(S.bienes[id], "val"); break;
@@ -1946,9 +1965,9 @@ function fireBackend(uid) {
 function authScreen(mode, msg) {
   const a = $("#auth"); a.classList.remove("hide");
   const cfg = window.FIREBASE_CONFIG || {};
-  if (!cfg.apiKey || !cfg.projectId) { a.innerHTML = `<div class="box"><div class="brand"><div class="brand-mark">$</div><b>Mis Finanzas</b></div><h2 style="font-size:18px">Falta configurar Firebase</h2><p class="note">Pega la configuración de tu proyecto en el archivo <b>www/firebase-config.js</b> del repositorio y vuelve a compilar. La guía está en el archivo LEEME.md.</p></div>`; return; }
+  if (!cfg.apiKey || !cfg.projectId) { a.innerHTML = `<div class="box"><div class="brand"><div class="brand-mark"><svg viewBox="0 0 100 100" width="32" height="32" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#0F766E"/><circle cx="62" cy="30" r="12" fill="#F5B700"/><rect x="18" y="34" width="64" height="44" rx="12" fill="#FFFFFF"/><rect x="56" y="48" width="30" height="16" rx="8" fill="#CCFBF1"/><circle cx="64" cy="56" r="3.5" fill="#0F766E"/></svg></div><b>Mis Finanzas</b></div><h2 style="font-size:18px">Falta configurar Firebase</h2><p class="note">Pega la configuración de tu proyecto en el archivo <b>www/firebase-config.js</b> del repositorio y vuelve a compilar. La guía está en el archivo LEEME.md.</p></div>`; return; }
   const reg = mode === "registro", rec = mode === "recuperar";
-  a.innerHTML = `<form class="box" id="authF"><div class="brand"><div class="brand-mark">$</div><b>Mis Finanzas</b></div>
+  a.innerHTML = `<form class="box" id="authF"><div class="brand"><div class="brand-mark"><svg viewBox="0 0 100 100" width="32" height="32" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#0F766E"/><circle cx="62" cy="30" r="12" fill="#F5B700"/><rect x="18" y="34" width="64" height="44" rx="12" fill="#FFFFFF"/><rect x="56" y="48" width="30" height="16" rx="8" fill="#CCFBF1"/><circle cx="64" cy="56" r="3.5" fill="#0F766E"/></svg></div><b>Mis Finanzas</b></div>
     <h2 style="font-size:18px">${reg ? "Crea tu cuenta" : rec ? "Recuperar contraseña" : "Inicia sesión"}</h2>
     ${fld("auEmail", "Correo", `<input id="auEmail" type="email" autocomplete="email" required>`)}
     ${rec ? "" : fld("auPass", "Contraseña", `<input id="auPass" type="password" autocomplete="${reg ? "new-password" : "current-password"}" minlength="6" required>`, "", reg ? "Mínimo 6 caracteres." : "")}
@@ -2008,7 +2027,10 @@ function pushWidgets() {
   const budTot = sum(Object.values(bud)), budUsed = sum(m.ts.filter(t => t.tipo === "gasto" && bud[t.categoria] > 0), t => t.monto);
   const accs = allAccounts(), disp = sum(accs.filter(a => !isCard(a)), a => accBalance(a)), tc = sum(accs.filter(isCard), a => Math.max(0, -accBalance(a)));
   const ups = upcoming(30).filter(u => u.tipo !== "ingreso").slice(0, 4).map(u => ({ t: u.t, f: cap1(dShort(u.fecha)) + " · " + u.lbl, m: fmt(u.monto), c: u.cls }));
-  const data = { mes: mLabel(mk), ingresos: fmt(m.ing), gastos: fmt(m.gas), ahorro: fmt(m.net), ahorroNeg: m.net < 0, disponible: fmt(disp), tarjetas: fmt(tc), presupuesto: budTot ? Math.round(budUsed / budTot * 100) : -1, presupuestoTxt: budTot ? fmtS(budUsed) + " de " + fmtS(budTot) : "Sin presupuesto", proximos: ups, actualizado: new Date().toLocaleTimeString("es-CO", { hour: "numeric", minute: "2-digit" }) };
+  const cuentas = [...accs.filter(a => !isCard(a)), ...accs.filter(isCard)].slice(0, 4).map(a => { const b = accBalance(a); if (isCard(a)) { const c = cardCycle(a); return { n: a, v: fmt(Math.max(0, -b)), s: c && c.porPagar >= 1 ? "Pagar " + fmtS(c.porPagar) + " · " + dShort(c.pago) : "Tarjeta · deuda", neg: false }; } return { n: a, v: fmt(b), s: TIPOS_CUENTA[accInfo(a).tipo] || "Cuenta", neg: b < 0 }; });
+  const presu = Object.entries(bud).filter(([, v]) => v > 0).map(([c, v]) => { const g = sum(m.ts.filter(t => t.tipo === "gasto" && t.categoria === c), t => t.monto), r = g / v; return { n: c, t: fmtS(g) + " de " + fmtS(v), p: Math.min(100, Math.round(r * 100)), c: r > 1 ? "crit" : r >= .8 ? "warn" : "good", r }; }).sort((a, b) => b.r - a.r).slice(0, 4).map(({ r, ...x }) => x);
+  const metasW = Object.values(S.metas).sort((a, b) => (a.fechaObjetivo || "9").localeCompare(b.fechaObjetivo || "9")).slice(0, 3).map(mt => { const ms = metaState(mt); return { n: mt.nombre, t: fmtS(ms.ahorrado) + " de " + fmtS(mt.objetivo) + (ms.porMes && ms.falta > 0 ? " · " + fmtS(ms.porMes) + "/mes" : ""), p: Math.round(ms.avance * 100), c: ms.status[0] }; });
+  const data = { tema: getTema(), cuentas, presu, metas: metasW, mes: mLabel(mk), ingresos: fmt(m.ing), gastos: fmt(m.gas), ahorro: fmt(m.net), ahorroNeg: m.net < 0, disponible: fmt(disp), tarjetas: fmt(tc), presupuesto: budTot ? Math.round(budUsed / budTot * 100) : -1, presupuestoTxt: budTot ? fmtS(budUsed) + " de " + fmtS(budTot) : "Sin presupuesto", proximos: ups, actualizado: new Date().toLocaleTimeString("es-CO", { hour: "numeric", minute: "2-digit" }) };
   const js = JSON.stringify(Object.assign({}, data, { actualizado: "" }));
   if (js === lastWidget) return; lastWidget = js;
   WB.update({ data: JSON.stringify(data) }).catch(() => {});
@@ -2032,7 +2054,15 @@ async function scheduleReminders() {
     if (list.length) { const perm = await LN.checkPermissions(); if (perm.display !== "granted") { const r = await LN.requestPermissions(); if (r.display !== "granted") return; } await LN.schedule({ notifications: list.slice(0, 60) }); }
   } catch (e) {}
 }
-function handleUrl(url) { if (!url) return; if (/nuevo/.test(url)) { const go = () => { if (S.ready) txForm(); else setTimeout(go, 400); }; go(); } else if (/proximos|planes/.test(url)) location.hash = "#planes"; }
+function handleUrl(url) {
+  if (!url) return;
+  const when = fn => { const go = () => { if (S.ready) fn(); else setTimeout(go, 400); }; go(); };
+  if (/nuevo/.test(url)) { const t = (url.match(/tipo=(\w+)/) || [])[1]; closeModal(); when(() => t === "transferencia" ? txForm(null, { tipo: "transferencia", cuenta: defAcc(), cuentaDestino: allAccounts().find(x => x !== defAcc()), fecha: today() }) : txForm(null, t === "ingreso" ? { tipo: "ingreso" } : null)); }
+  else if (/calendario/.test(url)) { F.vista = "calendario"; month = mkey(today()); location.hash = "#movimientos"; render(); }
+  else if (/cuentas/.test(url)) location.hash = "#cuentas";
+  else if (/analisis/.test(url)) location.hash = "#analisis";
+  else if (/proximos|planes|metas/.test(url)) location.hash = "#planes";
+}
 function initNative() {
   if (!NATIVE) return;
   const App = PL("App");
